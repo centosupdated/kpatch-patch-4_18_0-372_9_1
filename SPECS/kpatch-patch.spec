@@ -1,17 +1,18 @@
 # Set to 1 if building an empty subscription-only package.
-%define empty_package		1
+%define empty_package		0
 
 #######################################################
 # Only need to update these variables and the changelog
 %define kernel_ver	4.18.0-372.9.1.el8
 %define kpatch_ver	0.9.6
-%define rpm_ver		0
-%define rpm_rel		0
+%define rpm_ver		1
+%define rpm_rel		1
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
-Source100:		XXX.patch
-#Source101:		YYY.patch
+#
+# https://bugzilla.redhat.com/2087136
+Source100: CVE-2022-27666.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -150,5 +151,8 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Thu Jun 09 2022 Joe Lawrence <joe.lawrence@redhat.com> [1-1.el8]
+- kernel: buffer overflow in IPsec ESP transformation code [2087136] {CVE-2022-27666}
+
 * Thu Apr 28 2022 Joe Lawrence <joe.lawrence@redhat.com> [0-0.el8]
 - An empty patch to subscribe to kpatch stream for kernel-4.18.0-372.9.1.el8 [2080030]
